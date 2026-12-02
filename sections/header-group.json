@@ -16,6 +16,7 @@
       "blocks": {
         "announcement_3kMGVj": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "THE HOLIDAY RESET | 20% OFF SITEWIDE | SHOP NOW",
             "link": ""
