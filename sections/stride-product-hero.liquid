@@ -8,45 +8,106 @@
 
       {% if product.media.size > 0 %}
 
-        <div class="stride-product-hero__gallery">
+        <div class="stride-product-hero__gallery" data-product-gallery>
 
-          {% for media in product.media %}
+          <div
+            class="stride-product-hero__gallery-track"
+            data-gallery-track
+            role="region"
+            aria-label="{{ product.title | escape }} media"
+            tabindex="0"
+          >
 
-            <div class="stride-product-hero__media-item">
+            {% for media in product.media %}
+              <div
+                class="stride-product-hero__media-item"
+                data-gallery-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label="{{ forloop.index }} of {{ product.media.size }}"
+                aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+                {% unless forloop.first %}inert{% endunless %}
+              >
 
-              {% if media.media_type == 'image' %}
+                {% if media.media_type == 'image' %}
 
-                {{
-                  media
-                  | image_url: width: 1800
-                  | image_tag:
-                    loading: 'lazy',
-                    widths: '600, 900, 1200, 1500, 1800',
-                    sizes: '(min-width: 990px) 55vw, 100vw',
-                    class: 'stride-product-hero__image'
-                }}
+                  {{
+                    media
+                    | image_url: width: 1800
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '600, 900, 1200, 1500, 1800',
+                      sizes: '(min-width: 990px) 55vw, 100vw',
+                      class: 'stride-product-hero__image'
+                  }}
 
-              {% elsif media.media_type == 'video' %}
+                {% elsif media.media_type == 'video' %}
 
-                {{
-                  media
-                  | video_tag:
-                    autoplay: false,
-                    loop: true,
-                    muted: true,
-                    controls: true,
-                    class: 'stride-product-hero__video'
-                }}
+                  {{
+                    media
+                    | video_tag:
+                      autoplay: false,
+                      loop: true,
+                      muted: true,
+                      controls: true,
+                      class: 'stride-product-hero__video'
+                  }}
 
-              {% elsif media.media_type == 'external_video' %}
+                {% elsif media.media_type == 'external_video' %}
 
-                {{ media | external_video_tag }}
+                  {{ media | external_video_tag }}
 
-              {% endif %}
+                {% endif %}
 
+              </div>
+
+            {% endfor %}
+
+          </div>
+
+          {% if product.media.size > 1 %}
+            <div class="stride-product-hero__gallery-controls">
+              <button
+                type="button"
+                class="stride-product-hero__gallery-arrow"
+                data-gallery-previous
+                aria-label="Previous media"
+              >
+                &larr;
+              </button>
+
+              <div class="stride-product-hero__gallery-thumbnails" role="group" aria-label="Choose product media">
+                {% for media in product.media %}
+                  {% assign media_alt = media.alt | default: product.title %}
+                  <button
+                    type="button"
+                    class="stride-product-hero__gallery-thumbnail"
+                    data-gallery-thumbnail="{{ forloop.index0 }}"
+                    aria-label="Show media {{ forloop.index }}"
+                    aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                  >
+                    {{
+                      media.preview_image
+                      | image_url: width: 160
+                      | image_tag:
+                        loading: 'lazy',
+                        alt: media_alt,
+                        class: 'stride-product-hero__gallery-thumbnail-image'
+                    }}
+                  </button>
+                {% endfor %}
+              </div>
+
+              <button
+                type="button"
+                class="stride-product-hero__gallery-arrow"
+                data-gallery-next
+                aria-label="Next media"
+              >
+                &rarr;
+              </button>
             </div>
-
-          {% endfor %}
+          {% endif %}
 
         </div>
 
@@ -417,40 +478,122 @@
   }
 
   .stride-product-hero__gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
+    width: 100%;
+  }
+
+  .stride-product-hero__gallery-track {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .stride-product-hero__gallery-track::-webkit-scrollbar,
+  .stride-product-hero__gallery-thumbnails::-webkit-scrollbar {
+    display: none;
   }
 
   .stride-product-hero__media-item {
     position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
     background: #f1f0ed;
-  }
-
-  .stride-product-hero__media-item:first-child {
-    grid-column: 1 / -1;
+    scroll-snap-align: start;
   }
 
   .stride-product-hero__image {
     display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 520px;
-    object-fit: cover;
-  }
-
-  .stride-product-hero__media-item:not(:first-child)
-  .stride-product-hero__image {
-    min-height: 400px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .stride-product-hero__video {
     display: block;
     width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .stride-product-hero__media-item iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+  }
+
+  .stride-product-hero__gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .stride-product-hero__gallery-arrow {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .stride-product-hero__gallery-arrow:focus-visible,
+  .stride-product-hero__gallery-thumbnail:focus-visible,
+  .stride-product-hero__gallery-track:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .stride-product-hero__gallery-thumbnails {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: calc(100% - 104px);
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .stride-product-hero__gallery-thumbnail {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 90px;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid transparent;
+    background: #f1f0ed;
+    cursor: pointer;
+    opacity: 0.65;
+  }
+
+  .stride-product-hero__gallery-thumbnail[aria-current="true"] {
+    border-color: currentColor;
+    opacity: 1;
+  }
+
+  .stride-product-hero__gallery-thumbnail-image {
+    display: block;
+    width: 100%;
     height: 100%;
-    min-height: 520px;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .stride-product-hero__media-placeholder {
@@ -869,21 +1012,24 @@
 
   @media screen and (max-width: 749px) {
 
-    .stride-product-hero__gallery {
-      display: block;
+    .stride-product-hero__gallery-controls {
+      gap: 8px;
     }
 
-    .stride-product-hero__media-item {
-      margin-bottom: 2px;
+    .stride-product-hero__gallery-thumbnails {
+      max-width: calc(100% - 84px);
     }
 
-    .stride-product-hero__media-item:not(:first-child) {
-      display: none;
+    .stride-product-hero__gallery-arrow {
+      flex-basis: 34px;
+      width: 34px;
+      height: 34px;
     }
 
-    .stride-product-hero__image {
-      min-height: 500px;
-      aspect-ratio: 4 / 5;
+    .stride-product-hero__gallery-thumbnail {
+      flex-basis: 58px;
+      width: 58px;
+      height: 72px;
     }
 
     .stride-product-hero__info-inner {
@@ -980,6 +1126,100 @@
 
   });
 
+</script>
+
+<script>
+  (() => {
+    const initializeProductGalleries = (scope) => {
+      scope.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
+        if (gallery.dataset.galleryInitialized) return;
+        gallery.dataset.galleryInitialized = 'true';
+
+        const track = gallery.querySelector('[data-gallery-track]');
+        const slides = Array.from(gallery.querySelectorAll('[data-gallery-slide]'));
+        const thumbnails = Array.from(gallery.querySelectorAll('[data-gallery-thumbnail]'));
+        const previousButton = gallery.querySelector('[data-gallery-previous]');
+        const nextButton = gallery.querySelector('[data-gallery-next]');
+
+        if (!track || slides.length < 2) return;
+
+        let activeIndex = 0;
+        let scrollFrame = null;
+        const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth';
+
+        const updateActiveState = (index) => {
+          if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+
+          activeIndex = index;
+          slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === activeIndex;
+            slide.setAttribute('aria-hidden', String(!isActive));
+            if (isActive) {
+              slide.removeAttribute('inert');
+            } else {
+              slide.setAttribute('inert', '');
+            }
+          });
+          thumbnails.forEach((thumbnail, thumbnailIndex) => {
+            thumbnail.setAttribute('aria-current', String(thumbnailIndex === activeIndex));
+          });
+        };
+
+        const setActiveSlide = (index) => {
+          if (!Number.isInteger(index)) return;
+          const nextIndex = ((index % slides.length) + slides.length) % slides.length;
+          updateActiveState(nextIndex);
+          track.scrollTo({
+            left: nextIndex * track.clientWidth,
+            behavior: scrollBehavior
+          });
+        };
+
+        const updateActiveSlideFromScroll = () => {
+          scrollFrame = null;
+          if (!track.clientWidth) return;
+          const index = Math.round(track.scrollLeft / track.clientWidth);
+          if (index === activeIndex || index < 0 || index >= slides.length) return;
+
+          updateActiveState(index);
+        };
+
+        previousButton?.addEventListener('click', () => setActiveSlide(activeIndex - 1));
+        nextButton?.addEventListener('click', () => setActiveSlide(activeIndex + 1));
+        thumbnails.forEach((thumbnail) => {
+          thumbnail.addEventListener('click', () => {
+            setActiveSlide(Number(thumbnail.dataset.galleryThumbnail));
+          });
+        });
+        track.addEventListener('scroll', () => {
+          if (scrollFrame === null) {
+            scrollFrame = window.requestAnimationFrame(updateActiveSlideFromScroll);
+          }
+        });
+        track.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setActiveSlide(activeIndex - 1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            setActiveSlide(activeIndex + 1);
+          }
+        });
+      });
+    };
+
+    const initialize = () => initializeProductGalleries(document);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initialize, { once: true });
+    } else {
+      initialize();
+    }
+    document.addEventListener('shopify:section:load', (event) => {
+      initializeProductGalleries(event.target);
+    });
+  })();
 </script>
 
 

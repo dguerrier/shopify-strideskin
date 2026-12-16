@@ -143,6 +143,10 @@
           "type": "price",
           "settings": {}
         },
+        "judge_me_reviews_preview_badge_UL8nME": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "text_RwExqh": {
           "type": "text",
           "name": "Volume",
@@ -286,6 +290,7 @@
         "title",
         "vendor",
         "price",
+        "judge_me_reviews_preview_badge_UL8nME",
         "text_RwExqh",
         "variant_picker",
         "quantity_selector",
@@ -337,11 +342,33 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "17974568166546f726": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_g7LyJd": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "no_reviews",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_g7LyJd"
+      ],
+      "custom_css": [],
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
     "stride_product_hero_zBqVgH",
     "main",
-    "related-products"
+    "related-products",
+    "17974568166546f726"
   ]
 }

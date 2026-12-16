@@ -222,7 +222,7 @@
         "hero_ingredient_pDJzkH": {
           "type": "hero_ingredient",
           "settings": {
-            "image": "shopify://shop_images/vitaminc.jpg",
+            "image": "shopify://shop_images/20261215_0007.jpg",
             "image_position": "left",
             "image_background": "#efeee9",
             "margin_top": 0,
@@ -245,7 +245,7 @@
         "hero_ingredient_GqerWM": {
           "type": "hero_ingredient",
           "settings": {
-            "image": "shopify://shop_images/kojic.jpg",
+            "image": "shopify://shop_images/20261215_0004.jpg",
             "image_position": "right",
             "image_background": "#efeee9",
             "margin_top": 0,
