@@ -22,6 +22,10 @@
           "type": "title",
           "settings": {}
         },
+        "judge_me_reviews_preview_badge_y6MrgN": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
         "price_tUxHx7": {
           "type": "price",
           "settings": {}
@@ -105,6 +109,7 @@
       "block_order": [
         "eyebrow_6MwXeB",
         "title_ejaQcJ",
+        "judge_me_reviews_preview_badge_y6MrgN",
         "price_tUxHx7",
         "description_xtLhtp",
         "subscriptions_app_block_9bajbh",
@@ -141,10 +146,6 @@
         },
         "price": {
           "type": "price",
-          "settings": {}
-        },
-        "judge_me_reviews_preview_badge_hHDL66": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {}
         },
         "text_RwExqh": {
@@ -284,21 +285,12 @@
           "settings": {
             "share_label": "Share"
           }
-        },
-        "judge_me_reviews_preview_badge_eV97Qa": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
-        },
-        "judge_me_reviews_preview_badge_WDgkiK": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
         }
       },
       "block_order": [
         "title",
         "vendor",
         "price",
-        "judge_me_reviews_preview_badge_hHDL66",
         "text_RwExqh",
         "variant_picker",
         "quantity_selector",
@@ -314,9 +306,7 @@
         "collapsible_tab_dXmzK7",
         "collapsible_tab_kkD9DW",
         "collapsible_tab_HVKkgB",
-        "share",
-        "judge_me_reviews_preview_badge_eV97Qa",
-        "judge_me_reviews_preview_badge_WDgkiK"
+        "share"
       ],
       "disabled": true,
       "settings": {
