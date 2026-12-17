@@ -143,7 +143,7 @@
           "type": "price",
           "settings": {}
         },
-        "judge_me_reviews_preview_badge_UL8nME": {
+        "judge_me_reviews_preview_badge_hHDL66": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {}
         },
@@ -290,7 +290,7 @@
         "title",
         "vendor",
         "price",
-        "judge_me_reviews_preview_badge_UL8nME",
+        "judge_me_reviews_preview_badge_hHDL66",
         "text_RwExqh",
         "variant_picker",
         "quantity_selector",
