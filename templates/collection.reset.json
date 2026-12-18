@@ -260,7 +260,7 @@
             "purpose_heading": "CLEAN + GENTLE",
             "description": "{{ metaobjects.stride_hero_ingredient[\"linden-flower-extract\"].use | metafield_tag }}",
             "statement": "<p>Gently purifies the skin, helping to maintain the skin’s natural moisture levels.</p>",
-            "product": "",
+            "product": "face-cleanser",
             "product_label": "FOUND IN",
             "show_product": true
           }
