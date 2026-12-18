@@ -464,6 +464,33 @@
 
   </div>
 
+  {% if section.settings.enable_sticky_mobile_purchase_bar %}
+    <div
+      class="stride-product-hero__sticky-bar"
+      data-sticky-purchase-bar
+      role="region"
+      aria-label="Quick purchase"
+      aria-hidden="true"
+      hidden
+      inert
+    >
+      <div class="stride-product-hero__sticky-details">
+        <span class="stride-product-hero__sticky-title" data-sticky-title>
+          {{ product.title | escape }}
+        </span>
+        <span class="stride-product-hero__sticky-price" data-sticky-price></span>
+      </div>
+      <button
+        class="stride-product-hero__sticky-add"
+        data-sticky-add
+        type="button"
+        aria-label="Add {{ product.title | escape }} to cart"
+      >
+        <span data-sticky-label>Add to cart</span>
+      </button>
+    </div>
+  {% endif %}
+
 </section>
 
 
@@ -480,6 +507,95 @@
     grid-template-columns: 1.15fr 0.85fr;
     max-width: 1600px;
     margin: 0 auto;
+  }
+
+  .stride-product-hero__sticky-bar {
+    display: none;
+  }
+
+  .stride-product-hero__sticky-bar[hidden] {
+    display: none !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .stride-product-hero__sticky-bar:not([hidden]) {
+      position: fixed;
+      z-index: 20;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(17, 17, 17, 0.12);
+      background: {{ section.settings.background_color }};
+      color: {{ section.settings.text_color }};
+      box-shadow: 0 -4px 16px rgba(17, 17, 17, 0.08);
+    }
+
+    .stride-product-hero__sticky-details {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .stride-product-hero__sticky-title {
+      display: -webkit-box;
+      overflow: hidden;
+      color: inherit;
+      font-family: var(--font-heading-family);
+      font-size: 13px;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .stride-product-hero__sticky-price {
+      overflow: hidden;
+      color: inherit;
+      font-size: 12px;
+      line-height: 1.2;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stride-product-hero__sticky-add {
+      flex: 0 0 auto;
+      min-width: 112px;
+      max-width: 48%;
+      min-height: 44px;
+      margin: 0;
+      padding: 0 14px;
+      border: 0;
+      background: #111111;
+      color: #ffffff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .stride-product-hero__sticky-add:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .stride-product-hero__sticky-add:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stride-product-hero__sticky-add {
+        transition: none;
+      }
+    }
   }
 
 
@@ -1244,6 +1360,255 @@
   })();
 </script>
 
+<script>
+  (() => {
+    const managerKey = '__strideProductHeroStickyPurchase';
+    const existingManager = window[managerKey];
+
+    if (existingManager) {
+      existingManager.initialize(document);
+      return;
+    }
+
+    const instances = new Map();
+    const mobileQuery = window.matchMedia('(max-width: 749px)');
+    const overlaySelector = [
+      '[role="dialog"]',
+      '[aria-modal="true"]'
+    ].join(',');
+
+    const isElementVisible = (element) => {
+      if (element.hidden || element.getAttribute('aria-hidden') === 'true') return false;
+
+      for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor.hidden || ancestor.getAttribute('aria-hidden') === 'true') return false;
+        const style = window.getComputedStyle(ancestor);
+        if (
+          style.display === 'none' ||
+          style.visibility === 'hidden' ||
+          Number(style.opacity) === 0
+        ) {
+          return false;
+        }
+      }
+
+      const rect = element.getBoundingClientRect();
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.bottom > 0 &&
+        rect.right > 0 &&
+        rect.top < window.innerHeight &&
+        rect.left < window.innerWidth
+      );
+    };
+
+    const hasActiveOverlay = () => {
+      if (
+        document.body.classList.contains('overflow-hidden') ||
+        document.body.classList.contains('overflow-hidden-mobile') ||
+        document.body.classList.contains('overflow-hidden-tablet')
+      ) {
+        return true;
+      }
+
+      if (
+        document.querySelector(
+          'cart-drawer.active, #cart-notification.active, .menu-drawer-container[open], dialog[open]'
+        )
+      ) {
+        return true;
+      }
+
+      return Array.from(document.querySelectorAll(overlaySelector)).some(isElementVisible);
+    };
+
+    const refreshVisibility = () => {
+      const overlayOpen = hasActiveOverlay();
+      instances.forEach((instance) => instance.updateVisibility(overlayOpen));
+    };
+
+    const destroyWithin = (root) => {
+      instances.forEach((instance, section) => {
+        if (root === section || (root.contains && root.contains(section))) {
+          instance.destroy();
+          instances.delete(section);
+        }
+      });
+    };
+
+    const createInstance = (section) => {
+      if (instances.has(section)) return;
+
+      const bar = section.querySelector('[data-sticky-purchase-bar]');
+      const form = section.querySelector('.stride-product-hero__form');
+      const primaryButton = form && form.querySelector('.stride-product-hero__add[type="submit"]');
+      const priceSource = form && form.querySelector('.stride-product-hero__price-current');
+      const stickyTitle = bar && bar.querySelector('[data-sticky-title]');
+      const stickyLabel = bar && bar.querySelector('[data-sticky-label]');
+      const stickyPrice = bar && bar.querySelector('[data-sticky-price]');
+      const stickyButton = bar && bar.querySelector('[data-sticky-add]');
+
+      if (!bar || !form || !primaryButton || !priceSource || !stickyTitle || !stickyLabel || !stickyPrice || !stickyButton) {
+        return;
+      }
+
+      let submissionPending = false;
+      let primaryWasBusy = false;
+      let overlaySeenDuringSubmission = false;
+
+      const primaryIsBusy = () =>
+        primaryButton.classList.contains('loading') ||
+        primaryButton.getAttribute('aria-disabled') === 'true' ||
+        primaryButton.getAttribute('aria-busy') === 'true';
+
+      const syncPurchaseState = () => {
+        const primaryBusy = primaryIsBusy();
+        if (submissionPending && primaryBusy) primaryWasBusy = true;
+        if (submissionPending && primaryWasBusy && !primaryBusy) {
+          submissionPending = false;
+          primaryWasBusy = false;
+        }
+
+        const label = primaryButton.textContent.replace(/\s+/g, ' ').trim();
+        const title = section.querySelector('.stride-product-hero__title')?.textContent.trim();
+        const price = priceSource.textContent.replace(/\s+/g, ' ').trim();
+
+        if (title && stickyTitle.textContent.trim() !== title) stickyTitle.textContent = title;
+        if (label && stickyLabel.textContent.trim() !== label) stickyLabel.textContent = label;
+        if (stickyPrice.textContent.trim() !== price) stickyPrice.textContent = price;
+
+        const productTitle = (title || stickyTitle.textContent).replace(/\s+/g, ' ').trim();
+        stickyButton.setAttribute(
+          'aria-label',
+          `${label || 'Add to cart'}${productTitle ? ` — ${productTitle}` : ''}${price ? ` — ${price}` : ''}`
+        );
+        stickyButton.disabled =
+          primaryButton.disabled ||
+          primaryButton.getAttribute('aria-disabled') === 'true' ||
+          primaryBusy ||
+          submissionPending ||
+          !price;
+        stickyButton.classList.toggle('is-loading', primaryBusy || submissionPending);
+        stickyButton.setAttribute('aria-busy', String(primaryBusy || submissionPending));
+        refreshVisibility();
+      };
+
+      const updateVisibility = (overlayOpen) => {
+        if (submissionPending && overlayOpen) overlaySeenDuringSubmission = true;
+        if (submissionPending && overlaySeenDuringSubmission && !overlayOpen) {
+          submissionPending = false;
+          primaryWasBusy = false;
+          overlaySeenDuringSubmission = false;
+          syncPurchaseState();
+        }
+
+        const primaryRect = primaryButton.getBoundingClientRect();
+        const primaryIsVisible =
+          primaryRect.bottom > 0 && primaryRect.top < window.innerHeight;
+        const shouldShow =
+          mobileQuery.matches &&
+          !primaryIsVisible &&
+          stickyPrice.textContent.trim() !== '' &&
+          !overlayOpen;
+
+        const currentlyVisible = !bar.hidden;
+        if (currentlyVisible === shouldShow) return;
+        bar.hidden = !shouldShow;
+        bar.setAttribute('aria-hidden', String(!shouldShow));
+        bar.toggleAttribute('inert', !shouldShow);
+      };
+
+      const onScroll = () => refreshVisibility();
+      const onResize = () => refreshVisibility();
+      const onPrimaryInvalid = () => {
+        submissionPending = false;
+        primaryWasBusy = false;
+        syncPurchaseState();
+      };
+
+      const onStickyClick = () => {
+        if (stickyButton.disabled || primaryButton.disabled) return;
+        submissionPending = true;
+        syncPurchaseState();
+        primaryButton.focus({ preventScroll: true });
+        primaryButton.click();
+      };
+
+      const stateObserver = new MutationObserver(syncPurchaseState);
+      stateObserver.observe(form, {
+        attributes: true,
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributeFilter: ['aria-busy', 'aria-disabled', 'class', 'disabled', 'hidden']
+      });
+
+      const primaryObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver(refreshVisibility)
+        : null;
+      if (primaryObserver) primaryObserver.observe(primaryButton);
+
+      form.addEventListener('invalid', onPrimaryInvalid, true);
+      stickyButton.addEventListener('click', onStickyClick);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize);
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', onResize);
+      } else {
+        mobileQuery.addListener(onResize);
+      }
+
+      syncPurchaseState();
+      instances.set(section, {
+        destroy() {
+          stateObserver.disconnect();
+          primaryObserver?.disconnect();
+          form.removeEventListener('invalid', onPrimaryInvalid, true);
+          stickyButton.removeEventListener('click', onStickyClick);
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onResize);
+          if (mobileQuery.removeEventListener) {
+            mobileQuery.removeEventListener('change', onResize);
+          } else {
+            mobileQuery.removeListener(onResize);
+          }
+        },
+        updateVisibility
+      });
+    };
+
+    const initialize = (root) => {
+      if (!root) return;
+      if (root.matches && root.matches('.stride-product-hero')) createInstance(root);
+      root.querySelectorAll?.('.stride-product-hero').forEach(createInstance);
+      refreshVisibility();
+    };
+
+    const overlayObserver = new MutationObserver(refreshVisibility);
+    if (document.body) {
+      overlayObserver.observe(document.body, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+        attributeFilter: ['aria-hidden', 'aria-modal', 'class', 'hidden', 'open', 'style']
+      });
+    }
+
+    document.addEventListener('shopify:section:load', (event) => initialize(event.target));
+    document.addEventListener('shopify:section:unload', (event) => destroyWithin(event.target));
+
+    const manager = { initialize };
+    window[managerKey] = manager;
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initialize(document), { once: true });
+    } else {
+      initialize(document);
+    }
+  })();
+</script>
+
 
 {% schema %}
 
@@ -1266,6 +1631,13 @@
       "id": "text_color",
       "label": "Text color",
       "default": "#111111"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_mobile_purchase_bar",
+      "label": "Enable sticky mobile purchase bar",
+      "default": true
     }
 
   ],
