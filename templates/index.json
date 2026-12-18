@@ -154,8 +154,64 @@
         "button_link": "shopify://pages/our-philosophy"
       }
     },
+    "stride_find_your_care": {
+      "type": "stride-find-your-care",
+      "blocks": {
+        "basic_care": {
+          "type": "basic_care",
+          "settings": {
+            "product": "basic-care",
+            "tier_label": "Basic Care",
+            "cta_label": "Explore",
+            "visual_emphasis": false,
+            "includes_cleanser": true,
+            "includes_toner": true,
+            "includes_serum": false,
+            "includes_dark_spot": false,
+            "includes_moisturizer": true
+          }
+        },
+        "essential_care": {
+          "type": "essential_care",
+          "settings": {
+            "product": "essentials",
+            "tier_label": "Essential Care",
+            "cta_label": "Explore",
+            "visual_emphasis": true,
+            "includes_cleanser": true,
+            "includes_toner": true,
+            "includes_serum": true,
+            "includes_dark_spot": false,
+            "includes_moisturizer": true
+          }
+        }
+      },
+      "block_order": [
+        "basic_care",
+        "essential_care"
+      ],
+      "name": "Find Your Care",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Find Your Care",
+        "description": "",
+        "show_comparison": false,
+        "comparison_heading": "Compare care tiers",
+        "comparison_caption": "Included products by care tier",
+        "comparison_column_label": "Included product",
+        "cleanser_label": "Face + Body Cleanser",
+        "toner_label": "Glycolic Acid Toner",
+        "serum_label": "Vitamin C Serum",
+        "dark_spot_label": "Dark Spot Corrector",
+        "moisturizer_label": "Retinol Alternative Moisturizer",
+        "color_scheme": "scheme-1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
     "stride_complete_system_KJXNgA": {
       "type": "stride-complete-system",
+      "disabled": true,
       "name": "Stride Complete System",
       "settings": {
         "image": "shopify://shop_images/20261215_0016_32cea448-13aa-4d1d-a55b-adf7eec65551.jpg",
@@ -635,6 +691,7 @@
     "stride_routine_Mgh9kY",
     "featured_stride_products_WNmaF9",
     "stride_philosophy_cpzyYq",
+    "stride_find_your_care",
     "stride_complete_system_KJXNgA",
     "stride_field_notes_tmMBe4",
     "image_banner",
