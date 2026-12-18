@@ -183,6 +183,18 @@
                 </div>
 
 
+              {% when 'product_volume' %}
+
+                {% if product.metafields.custom.volume != blank %}
+                  <div
+                    class="stride-product-hero__volume"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ product.metafields.custom.volume | metafield_tag }}
+                  </div>
+                {% endif %}
+
+
               {% when 'description' %}
 
                 {% if block.settings.text != blank %}
@@ -1285,7 +1297,14 @@
       "limit": 1,
 
       "settings": []
+    },
 
+    {
+      "type": "product_volume",
+      "name": "Product volume",
+      "limit": 1,
+
+      "settings": []
     },
 
 
