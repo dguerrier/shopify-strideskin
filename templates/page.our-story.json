@@ -9,13 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
-      }
-    },
     "editorial_hero": {
       "type": "image-banner",
       "blocks": {
@@ -23,6 +16,7 @@
           "type": "heading",
           "settings": {
             "heading": "Skin Care for the Active",
+            "heading_tag": "h1",
             "heading_size": "h1"
           }
         }
@@ -193,7 +187,6 @@
     }
   },
   "order": [
-    "main",
     "editorial_hero",
     "brand_introduction",
     "brand_philosophy",
