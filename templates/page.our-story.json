@@ -1,0 +1,203 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "editorial_hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Skin Care for the Active",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading"
+      ],
+      "name": "Our Story - Editorial Hero",
+      "settings": {
+        "image": "shopify://shop_images/hero_image_2.png",
+        "image_overlay_opacity": 50,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-4",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": false
+      }
+    },
+    "brand_introduction": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "A Life in Motion",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Stride Skin was created for people who move through early mornings, long days, hard workouts, and time outside. We believe skin care should account for the sweat, sun, and elements that come with an active life. Our straightforward routine brings together purposeful formulas to help care for skin in motion.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text"
+      ],
+      "name": "Our Story - Brand Introduction",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Dec_19_2025_at_02_40_53_PM.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "brand_philosophy": {
+      "type": "stride-philosophy",
+      "name": "Our Story - Brand Philosophy",
+      "settings": {
+        "background_image": "shopify://shop_images/Solitary_Runner_on_Empty_Bleachers.png",
+        "overlay_opacity": 55,
+        "section_height": 550,
+        "eyebrow": "OUR PHILOSOPHY",
+        "heading": "Active skin needs more. Not harsher.",
+        "intro": "Your skin is there too.",
+        "body": "<p>An active lifestyle exposes your skin to more sweat, sun, wind, heat, cold, sunscreen, and the environment.</p><p>That doesn't mean your skincare needs to be aggressive.</p><p>Stride Skin combines purposeful ingredients with considered formulas designed with sensitive skin in mind. Because effective skincare shouldn't leave you choosing between results and comfort.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "stride_routine": {
+      "type": "stride-routine",
+      "blocks": {
+        "routine_reset": {
+          "type": "routine",
+          "settings": {
+            "image": "shopify://shop_images/20261215_0011.jpg",
+            "number": "01",
+            "title": "RESET",
+            "description": "<p><strong>Clear the surface. Prepare the skin.<br/></strong><br/>Sweat, sunscreen, oil, and environmental buildup collect throughout the day. Reset cleanses and gently exfoliates to leave skin fresh and ready for what comes next.</p>",
+            "button_label": "SHOP RESET",
+            "button_link": "shopify://collections/reset"
+          }
+        },
+        "routine_repair": {
+          "type": "routine",
+          "settings": {
+            "image": "shopify://shop_images/20261215_0012.jpg",
+            "number": "02",
+            "title": "REPAIR",
+            "description": "<p><strong>Target what your day leaves behind.</strong><br/><br/>Sun, sweat, and environmental exposure can leave skin looking uneven, dull, or tired. Repair uses purposeful ingredients to target visible concerns without overcomplicating the routine.</p>",
+            "button_label": "SHOP REPAIR",
+            "button_link": "shopify://collections/repair"
+          }
+        },
+        "routine_recover": {
+          "type": "routine",
+          "settings": {
+            "image": "shopify://shop_images/20261215_0009.jpg",
+            "number": "03",
+            "title": "RECOVER",
+            "description": "<p><strong>Hydrate. Replenish. Recover.</strong><br/><br/>After the workout, the run, or the day outside, skin needs recovery too. Replenish hydration and help bring skin back to a comfortable, balanced feel.</p>",
+            "button_label": "SHOP RECOVER",
+            "button_link": "shopify://collections/recover"
+          }
+        }
+      },
+      "block_order": [
+        "routine_reset",
+        "routine_repair",
+        "routine_recover"
+      ],
+      "name": "Our Story - The Stride Routine",
+      "settings": {
+        "eyebrow": "THE STRIDE ROUTINE",
+        "heading": "Reset. Repair. Recover.",
+        "subheading": "A simple system for active skin."
+      }
+    },
+    "closing_statement": {
+      "type": "rich-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "For People Who Don't Stay Still.",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Purposeful skin care for the miles, sessions, and everyday moments in between.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore Stride Skin",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "name": "Our Story - Closing Statement",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "editorial_hero",
+    "brand_introduction",
+    "brand_philosophy",
+    "stride_routine",
+    "closing_statement"
+  ]
+}
