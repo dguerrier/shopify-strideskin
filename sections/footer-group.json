@@ -18,9 +18,16 @@
           "type": "link_list",
           "settings": {
             "heading": "SHOP",
-            "menu": "shop"
+            "menu": "stride-dev-footer-shop"
           }
         },
+        "link_list_stride_about": {
+        "type": "link_list",
+        "settings": {
+          "heading": "ABOUT",
+          "menu": "stride-dev-footer-about"
+        }
+      },
         "link_list_g4GD8P": {
           "type": "link_list",
           "settings": {
@@ -37,6 +44,7 @@
       },
       "block_order": [
         "link_list_mxPnfG",
+        "link_list_stride_about",
         "link_list_g4GD8P",
         "brand_information_V4Nabp"
       ],
