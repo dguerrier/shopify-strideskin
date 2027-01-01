@@ -215,7 +215,7 @@
           "settings": {
             "eyebrow": "THE FIRST STEP",
             "heading": "START WITH CLEAN SKIN",
-            "body": "<p>Active skin encounters more throughout the day. Reset removes what accumulates on the surface and helps prepare skin for targeted treatments and hydration.</p>",
+            "body": "{{ collection.description }}",
             "alignment": "left"
           }
         },
